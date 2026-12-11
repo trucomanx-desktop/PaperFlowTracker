@@ -146,6 +146,69 @@ DATA_PATH = Path.home() / ".local" / "share" / about.__package__ / "articles.jso
 
 ################################################################################
 
+STYLESHEET = """
+QMainWindow, QWidget { background: #f8f8f5; color: #303632; font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 13px; }
+QLabel { background: transparent; }
+#sidebar { background: #f0f1eb; border-right: 1px solid #e5e7df; }
+#brand { color: #587461; font-size: 19px; font-weight: 650; padding: 3px 6px; }
+QPushButton#navButton, QPushButton#navActive { text-align: left; border: 0; padding: 11px 12px; border-radius: 9px; color: #737c74; background: transparent; }
+QPushButton#navButton:hover { background: #e7eae2; color: #415949; }
+QPushButton#navActive { background: #dfe8df; color: #45664f; font-weight: 600; }
+#sidebarNote { color: #8a928a; font-size: 12px; padding: 8px 7px; }
+#pageTitle { font-size: 26px; font-weight: 600; color: #303a33; }
+#subtitle { color: #858d86; font-size: 13px; }
+QLineEdit { background: #ffffff; border: 1px solid #e6e8e1; border-radius: 9px; padding: 10px 12px; color: #3c443e; }
+QLineEdit:focus { border-color: #a4b9a4; }
+QComboBox { background: #ffffff; border: 1px solid #e6e8e1; border-radius: 9px; padding: 8px 11px; color: #3c443e; }
+QComboBox::drop-down { border: 0; width: 26px; }
+QComboBox QAbstractItemView { background: #ffffff; border: 1px solid #e6e8e1; selection-background-color: #e6eee5; selection-color: #3c443e; }
+QMenu { background: #ffffff; border: 1px solid #dfe5dc; padding: 4px; }
+QMenu::item { color: #3c443e; padding: 6px 24px 6px 10px; border-radius: 4px; }
+QMenu::item:selected { background: #dfeadd; color: #304a35; }
+QPushButton#primaryButton { background: #58765f; color: white; border: 0; border-radius: 9px; padding: 11px 16px; font-weight: 600; }
+QPushButton#primaryButton:hover { background: #496a52; }
+QPushButton#cardActionButton { background: transparent; border: 0; border-radius: 6px; padding: 3px; }
+QPushButton#cardActionButton:hover { background: #e1ebe0; border: 1px solid #c8d7c7; }
+QPushButton#cardActionButton:pressed { background: #d2e0d1; border: 1px solid #b7cbb6; }
+QTableWidget { background: transparent; border: 0; outline: 0; }
+QHeaderView::section { color: #8b938c; background: transparent; border: 0; border-bottom: 1px solid #e5e8e1; padding: 11px 6px; font-size: 10px; font-weight: 700; }
+QTableWidget::item { border: 0; padding: 4px; }
+#articleCard, #stageCard { background: #ffffff; border: 1px solid #eaede7; border-radius: 12px; }
+#articleTitle { color: #39463d; font-size: 14px; font-weight: 600; padding-bottom: 2px; }
+#detailIcon { background: transparent; }
+#detailValue { color: #737d75; font-size: 11px; }
+#doneIcon, #pendingIcon { background: transparent; border: 0; }
+#stageDate { color: #89928b; font-size: 10px; }
+#stageElapsed { color: #a0a8a1; font-size: 9px; }
+#footerText { color: #9aa19b; font-size: 11px; }
+#legendDone { color: #69846f; font-size: 11px; }
+#legendPending { color: #a1a7a1; font-size: 11px; }
+#dialogIntro { color: #848d85; padding-bottom: 6px; }
+#dialogTitle { color: #303a33; font-size: 23px; font-weight: 600; }
+#scopeLabel { color: #78847b; font-size: 12px; }
+#activeSummaryCard { background: #eaf0e9; border: 1px solid #dce6dc; border-radius: 14px; }
+#summaryEyebrow { color: #78907c; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+#summaryNumber { color: #45654d; font-size: 32px; font-weight: 650; }
+#summaryNote { color: #78877a; font-size: 12px; }
+#sectionTitle { color: #3c483f; font-size: 15px; font-weight: 600; padding-top: 2px; }
+#sectionNote, #emptyState { color: #929a93; font-size: 11px; }
+#statsTable { background: #ffffff; border: 1px solid #eaede7; border-radius: 10px; }
+#statsTable::item { padding: 8px; border-bottom: 1px solid #f0f1ed; color: #566159; }
+#statsTable QHeaderView::section { background: #f7f8f5; }
+#yearLabel { color: #647168; font-size: 12px; }
+#yearCount { color: #89928b; font-size: 11px; }
+QProgressBar#yearBar { background: #edf0eb; border: 0; border-radius: 5px; }
+QProgressBar#yearBar::chunk { background: #88a18b; border-radius: 5px; }
+#jsonText { background: #fff; border: 1px solid #e6e9e3; border-radius: 10px; padding: 12px; color: #4b5a4f; font-family: 'DejaVu Sans Mono', 'Consolas', monospace; font-size: 12px; }
+#copyStatus { color: #909a92; font-size: 11px; }
+QPushButton#secondaryButton { background: #eef0eb; color: #667269; border: 1px solid #e0e4dc; border-radius: 9px; padding: 10px 15px; }
+QPushButton#secondaryButton:hover { background: #e4e9e2; }
+QDialog { background: #f8f8f5; }
+QDateEdit, QCheckBox { color: #566159; }
+"""
+
+################################################################################
+
 # Migra entradas de etapa da configuração antiga (3 campos) para o formato
 # atual: chave, título curto, título completo do tooltip e descrição do estado.
 _stage_defaults = {stage[0]: stage for stage in CONFIG_DEFAULTS["STAGES"]}
@@ -1201,100 +1264,74 @@ class MainWindow(QMainWindow):
         JsonViewerDialog(DATA["JOURNALS_JSON_TITLE"], journal_usage(self.articles), self).exec_()
 
 
-STYLESHEET = """
-QMainWindow, QWidget { background: #f8f8f5; color: #303632; font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 13px; }
-QLabel { background: transparent; }
-#sidebar { background: #f0f1eb; border-right: 1px solid #e5e7df; }
-#brand { color: #587461; font-size: 19px; font-weight: 650; padding: 3px 6px; }
-QPushButton#navButton, QPushButton#navActive { text-align: left; border: 0; padding: 11px 12px; border-radius: 9px; color: #737c74; background: transparent; }
-QPushButton#navButton:hover { background: #e7eae2; color: #415949; }
-QPushButton#navActive { background: #dfe8df; color: #45664f; font-weight: 600; }
-#sidebarNote { color: #8a928a; font-size: 12px; padding: 8px 7px; }
-#pageTitle { font-size: 26px; font-weight: 600; color: #303a33; }
-#subtitle { color: #858d86; font-size: 13px; }
-QLineEdit { background: #ffffff; border: 1px solid #e6e8e1; border-radius: 9px; padding: 10px 12px; color: #3c443e; }
-QLineEdit:focus { border-color: #a4b9a4; }
-QComboBox { background: #ffffff; border: 1px solid #e6e8e1; border-radius: 9px; padding: 8px 11px; color: #3c443e; }
-QComboBox::drop-down { border: 0; width: 26px; }
-QComboBox QAbstractItemView { background: #ffffff; border: 1px solid #e6e8e1; selection-background-color: #e6eee5; selection-color: #3c443e; }
-QMenu { background: #ffffff; border: 1px solid #dfe5dc; padding: 4px; }
-QMenu::item { color: #3c443e; padding: 6px 24px 6px 10px; border-radius: 4px; }
-QMenu::item:selected { background: #dfeadd; color: #304a35; }
-QPushButton#primaryButton { background: #58765f; color: white; border: 0; border-radius: 9px; padding: 11px 16px; font-weight: 600; }
-QPushButton#primaryButton:hover { background: #496a52; }
-QPushButton#cardActionButton { background: transparent; border: 0; border-radius: 6px; padding: 3px; }
-QPushButton#cardActionButton:hover { background: #e1ebe0; border: 1px solid #c8d7c7; }
-QPushButton#cardActionButton:pressed { background: #d2e0d1; border: 1px solid #b7cbb6; }
-QTableWidget { background: transparent; border: 0; outline: 0; }
-QHeaderView::section { color: #8b938c; background: transparent; border: 0; border-bottom: 1px solid #e5e8e1; padding: 11px 6px; font-size: 10px; font-weight: 700; }
-QTableWidget::item { border: 0; padding: 4px; }
-#articleCard, #stageCard { background: #ffffff; border: 1px solid #eaede7; border-radius: 12px; }
-#articleTitle { color: #39463d; font-size: 14px; font-weight: 600; padding-bottom: 2px; }
-#detailIcon { background: transparent; }
-#detailValue { color: #737d75; font-size: 11px; }
-#doneIcon, #pendingIcon { background: transparent; border: 0; }
-#stageDate { color: #89928b; font-size: 10px; }
-#stageElapsed { color: #a0a8a1; font-size: 9px; }
-#footerText { color: #9aa19b; font-size: 11px; }
-#legendDone { color: #69846f; font-size: 11px; }
-#legendPending { color: #a1a7a1; font-size: 11px; }
-#dialogIntro { color: #848d85; padding-bottom: 6px; }
-#dialogTitle { color: #303a33; font-size: 23px; font-weight: 600; }
-#scopeLabel { color: #78847b; font-size: 12px; }
-#activeSummaryCard { background: #eaf0e9; border: 1px solid #dce6dc; border-radius: 14px; }
-#summaryEyebrow { color: #78907c; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
-#summaryNumber { color: #45654d; font-size: 32px; font-weight: 650; }
-#summaryNote { color: #78877a; font-size: 12px; }
-#sectionTitle { color: #3c483f; font-size: 15px; font-weight: 600; padding-top: 2px; }
-#sectionNote, #emptyState { color: #929a93; font-size: 11px; }
-#statsTable { background: #ffffff; border: 1px solid #eaede7; border-radius: 10px; }
-#statsTable::item { padding: 8px; border-bottom: 1px solid #f0f1ed; color: #566159; }
-#statsTable QHeaderView::section { background: #f7f8f5; }
-#yearLabel { color: #647168; font-size: 12px; }
-#yearCount { color: #89928b; font-size: 11px; }
-QProgressBar#yearBar { background: #edf0eb; border: 0; border-radius: 5px; }
-QProgressBar#yearBar::chunk { background: #88a18b; border-radius: 5px; }
-#jsonText { background: #fff; border: 1px solid #e6e9e3; border-radius: 10px; padding: 12px; color: #4b5a4f; font-family: 'DejaVu Sans Mono', 'Consolas', monospace; font-size: 12px; }
-#copyStatus { color: #909a92; font-size: 11px; }
-QPushButton#secondaryButton { background: #eef0eb; color: #667269; border: 1px solid #e0e4dc; border-radius: 9px; padding: 10px 15px; }
-QPushButton#secondaryButton:hover { background: #e4e9e2; }
-QDialog { background: #f8f8f5; }
-QDateEdit, QCheckBox { color: #566159; }
-"""
 
 
-def main() -> int:
+
+def main():
+    
     signal.signal(signal.SIGINT, signal.SIG_DFL)
        
-    #ensure_mime_type("npy", "application/x-npy", "NumPy array file")
-    icon_path=resource_path("icons", "logo.svg")
+    icon_path = resource_path("icons", "logo.svg")
     extras="" # "MimeType=text/vnd.graphviz;" # "MimeType=application/x-npy;"
+    keywords=";".join(about.__keywords__)
     
-    create_desktop_directory()    
-    create_desktop_menu()
+    directory_name     = about.__desktop_directory_name__
+    directory_longname = about.__desktop_directory_longname__
+    directory_comment  = about.__desktop_directory_comment__
+    categories         = about.__desktop_categories__
+    
+    create_desktop_directory(   directory_name = directory_name,
+                                long_name = directory_longname,
+                                comment = directory_comment )
+    
+    create_desktop_menu(    directory_name = directory_name,
+                            basename = directory_name  )
+    
     create_desktop_file(os.path.join("~",".local","share","applications"), 
                         program_name=about.__program_name__,
                         extras=extras,
+                        keywords=keywords,
+                        categories=categories,
                         icon_path=icon_path)
     
     for n in range(len(sys.argv)):
         if sys.argv[n] == "--autostart":
-            create_desktop_directory(overwrite = True)
-            create_desktop_menu(overwrite = True)
+            create_desktop_directory(   directory_name = directory_name,
+                                        long_name = directory_longname,
+                                        comment = directory_comment,
+                                        overwrite = True)
+            
+            create_desktop_menu(directory_name = directory_name,
+                                basename = directory_name,
+                                overwrite = True )
+            
             create_desktop_file(os.path.join("~",".config","autostart"), 
                                 overwrite=True, 
                                 program_name=about.__program_name__,
                                 extras=extras,
+                                keywords=keywords,
+                                categories=categories,
                                 icon_path=icon_path)
             return
+        
         if sys.argv[n] == "--applications":
-            create_desktop_directory(overwrite = True)
-            create_desktop_menu(overwrite = True)
+            create_desktop_directory(   directory_name = directory_name,
+                                        long_name = directory_longname,
+                                        comment = directory_comment,
+                                        overwrite = True)
+            
+            create_desktop_menu(directory_name = directory_name,
+                                basename = directory_name,
+                                overwrite = True )
+            
             create_desktop_file(os.path.join("~",".local","share","applications"), 
                                 overwrite=True, 
                                 program_name=about.__program_name__,
                                 extras=extras,
+                                keywords=keywords,
+                                categories=categories,
                                 icon_path=icon_path)
+            
             return
     
     app = QApplication(sys.argv)
@@ -1302,7 +1339,9 @@ def main() -> int:
     app.setStyle("Fusion")
     window = MainWindow()
     window.show()
+
     sys.exit(app.exec_())
+
 
 
 if __name__ == "__main__":

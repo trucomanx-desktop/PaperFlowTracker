@@ -19,8 +19,10 @@ Execute `which paper-flow-tracker` to see where it was installed, probably in `/
 ### With pipx (recommended for desktop applications)
 
 ```bash
-py -m pip install --user pipx
-py -m pipx ensurepath
+pipx ensurepath
+```
+
+```bash
 pipx install paper_flow_tracker
 ```
 

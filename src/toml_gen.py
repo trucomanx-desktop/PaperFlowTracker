@@ -13,6 +13,7 @@ from paper_flow_tracker.about import (
     __program_name__,
     __author__,
     __email__,
+    __keywords__,
     __description__,
     __url_source__,
     __url_doc__,
@@ -43,7 +44,7 @@ classifiers = [
 ]
 license = "GPL-3.0-only WITH Classpath-Exception-2.0 OR BSD-3-Clause"
 license-files = ["LICENSE"]
-keywords = ["writing", "article"]
+keywords = [{", ".join('"' + keyword + '"' for keyword in __keywords__)}]
 dependencies = [
     "PyQt5"
 ]
