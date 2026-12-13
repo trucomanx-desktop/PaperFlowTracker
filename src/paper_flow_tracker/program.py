@@ -86,7 +86,7 @@ CONFIG_DEFAULTS = {
     "ARTCARD_WITHOUT_JOURNAL": "Journal not specified",
     "ARTCARD_WITHOUT_DATE": "Date not specified",
     "STAGES": [
-        ["first_decision", "First decision", "First decision", "Initial editorial decision by the journal following submission."],
+        ["desk_decision", "First decision", "First decision", "Initial editorial decision by the journal following submission."],
         ["decision_after_review", "Decision 1st review", "Decision after first review", "Decision by the journal following the reviewers' assessments and any necessary revisions."],
         ["acceptance", "Acceptance", "Acceptance", "Confirmation that the article has been accepted for publication."],
         ["online_publication", "Online publication", "Online publication", "Date on which the article became available online."],
