@@ -1214,10 +1214,13 @@ class MainWindow(QMainWindow):
         self._update_row_heights()
 
     def _sort_with_empty_dates_last(self, rows, date_getter):
-        dated = [row for row in rows if parse_iso(date_getter(row))]
-        undated = [row for row in rows if not parse_iso(date_getter(row))]
-        dated.sort(key=lambda row: parse_iso(date_getter(row)), reverse=not self.sort_ascending)
-        return dated + undated
+        # Datas vazias funcionam como +infinito: ficam no fim em ordem
+        # crescente e no início em ordem decrescente.
+        rows.sort(
+            key=lambda row: parse_iso(date_getter(row)) or date.max,
+            reverse=not self.sort_ascending,
+        )
+        return rows
 
     def sort_by_column(self, column: int):
         if self.sort_column == column:
