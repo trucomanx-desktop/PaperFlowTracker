@@ -88,7 +88,7 @@ CONFIG_DEFAULTS = {
     "STAGES": [
         ["desk_decision", "Desk decision", "Desk decision", "Initial editorial decision by the journal following submission."],
         ["decision_after_review", "Decision 1st review", "Decision after first review", "Decision by the journal following the reviewers' assessments and any necessary revisions."],
-        ["decision_final_review", "Decision final review", "Decision after final review", "Final decision by the journal."],
+        ["final_revision_received", "Final rev. received", "Final revision received", "Confirmation that the journal received the final revised version after all peer-review rounds."],
         ["acceptance", "Acceptance", "Acceptance", "Confirmation that the article has been accepted for publication."],
         ["online_publication", "Online publication", "Online publication", "Date on which the article became available online."],
     ],
